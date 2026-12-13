@@ -88,6 +88,13 @@ function drawList(list) {
       name.className = "name";
       name.textContent = label;
       cell.appendChild(name);
+      const authors = authorsOf(item);
+      if (authors) {
+        const credit = document.createElement("span");
+        credit.className = "authors";
+        credit.textContent = authors;
+        cell.appendChild(credit);
+      }
     }
     wheelsEl.appendChild(cell);
   }
@@ -103,7 +110,11 @@ const cabEl = document.getElementById("cab");
 const mainEl = document.getElementById("main");
 const emptyEl = document.getElementById("empty");
 
-function drawPane(pane, url, label) {
+function authorsOf(entry) {
+  return vpin.expanded && entry.table ? entry.table.authors.join(", ") : "";
+}
+
+function drawPane(pane, url, label, authors = "") {
   pane.replaceChildren();
   if (url) {
     const img = document.createElement("img");
@@ -115,6 +126,12 @@ function drawPane(pane, url, label) {
     name.className = "missing";
     name.textContent = label;
     pane.appendChild(name);
+    if (authors) {
+      const credit = document.createElement("p");
+      credit.className = "authors";
+      credit.textContent = authors;
+      pane.appendChild(credit);
+    }
   }
 }
 
@@ -150,8 +167,9 @@ function drawSelection(list) {
   }
 
   const name = list.current.game.name;
-  drawPane(cabEl, paneURL(list, "cab"), name);
-  drawPane(mainEl, paneURL(list, MAIN_KINDS[option("maingfx", "bg")] || "backglass"), name);
+  const authors = authorsOf(list.current);
+  drawPane(cabEl, paneURL(list, "cab"), name, authors);
+  drawPane(mainEl, paneURL(list, MAIN_KINDS[option("maingfx", "bg")] || "backglass"), name, authors);
 }
 
 // --- 4. Messages --------------------------------------------------------------------
