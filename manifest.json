@@ -1,6 +1,6 @@
 {
   "name": "Carousel2",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "author": "superhac",
   "description": "A single screen desktop wheel carousel: the cabinet and a large image of the selected table over a row of wheels.",
   "layouts": {"desktop": "preview.png"},
