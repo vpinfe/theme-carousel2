@@ -146,11 +146,13 @@ function paneURL(list, kind) {
 }
 
 function drawCollection(row) {
-  drawPane(cabEl, "", "");
+  cabEl.replaceChildren();
   drawPane(mainEl, row.image_url || (row.game_wheel_urls || [])[0] || "", row.label);
+  mainEl.querySelector("img")?.classList.add("collection-image");
 }
 
 function drawSelection(list) {
+  cabEl.hidden = list.kind === "collection";
   const empty = list.length === 0;
   emptyEl.hidden = !empty;
   emptyEl.textContent = vpin.t("frontend.theme.no_tables_found", "No tables found");

@@ -49,6 +49,18 @@ body {
   animation: fade-in 300ms ease-out;
 }
 
+/* A collection's wheel keeps its own shape, whatever the shape of the pane. */
+.pane > img.collection-image {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: auto;
+  height: auto;
+  max-width: 36%;
+  max-height: 50%;
+  object-fit: contain;
+}
+
 @keyframes fade-in {
   from { opacity: 0; }
 }
